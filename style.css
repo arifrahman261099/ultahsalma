@@ -830,6 +830,11 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .content {
+        padding: 20px 15px;
+        max-width: 90vw;
+    }
+    
     .welcome-photo-container {
         width: 160px;
         height: 160px;
@@ -870,9 +875,35 @@ body {
         font-size: 1.1rem;
         padding: 18px 20px;
     }
+    
+    /* Love Message responsive styles for tablets */
+    .love-message h2 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+    }
+    
+    .message-box {
+        padding: 25px 20px;
+        margin-bottom: 25px;
+    }
+    
+    .message-box p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+    
+    .signature-name {
+        font-size: 1.1rem;
+    }
 }
 
 @media (max-width: 480px) {
+    .content {
+        padding: 15px;
+        max-width: 95vw;
+    }
+    
     .welcome-photo-container {
         width: 140px;
         height: 140px;
@@ -918,7 +949,35 @@ body {
         padding: 15px 18px;
         line-height: 1.6;
     }
-}
+    
+    /* Love Message responsive styles for mobile */
+    .love-message h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .message-box {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+        border-radius: 15px;
+    }
+    
+    .message-box p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    
+    .signature {
+        text-align: center;
+        margin-top: 15px;
+    }
+    
+    .signature-name {
+        font-size: 1rem;
+    }
+    
     .title, .final-title {
         font-size: 2.5rem;
     }
