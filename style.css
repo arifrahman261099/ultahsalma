@@ -9,6 +9,10 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     overflow: hidden;
     height: 100vh;
+    -webkit-text-size-adjust: none;
+    -moz-text-size-adjust: none;
+    -ms-text-size-adjust: none;
+    text-size-adjust: none;
 }
 
 .container {
@@ -325,6 +329,7 @@ body {
     margin-bottom: 10px;
     background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
     background-size: 400% 400%;
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientShift 3s ease-in-out infinite;
@@ -405,6 +410,7 @@ body {
     text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
     background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
     background-size: 400% 400%;
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientShift 3s ease-in-out infinite;
@@ -656,6 +662,7 @@ body {
     margin-bottom: 10px;
     background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
     background-size: 400% 400%;
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientShift 3s ease-in-out infinite;
@@ -878,30 +885,32 @@ body {
     
     /* Love Message responsive styles for tablets */
     .love-message h2 {
-        font-size: 2.2rem;
-        margin-bottom: 25px;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
     }
     
     .message-box {
-        padding: 25px 20px;
-        margin-bottom: 25px;
+        padding: 20px 18px;
+        margin: 0 10px 20px 10px;
+        border-radius: 15px;
     }
     
     .message-box p {
-        font-size: 1rem;
-        line-height: 1.7;
-        margin-bottom: 18px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 16px;
     }
     
     .signature-name {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 }
 
 @media (max-width: 480px) {
     .content {
-        padding: 15px;
-        max-width: 95vw;
+        padding: 10px 8px;
+        max-width: 100vw;
+        box-sizing: border-box;
     }
     
     .welcome-photo-container {
@@ -952,38 +961,62 @@ body {
     
     /* Love Message responsive styles for mobile */
     .love-message h2 {
-        font-size: 1.8rem;
-        margin-bottom: 20px;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        line-height: 1.2;
     }
     
     .message-box {
-        padding: 20px 15px;
-        margin-bottom: 20px;
-        border-radius: 15px;
+        padding: 15px 12px;
+        margin: 0 8px 15px 8px;
+        border-radius: 12px;
     }
     
     .message-box p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 15px;
-        text-align: center;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+        text-align: left;
     }
     
     .signature {
-        text-align: center;
-        margin-top: 15px;
+        text-align: right;
+        margin-top: 10px;
+        padding-right: 5px;
     }
     
     .signature-name {
-        font-size: 1rem;
+        font-size: 0.85rem;
     }
     
     .title, .final-title {
-        font-size: 2.5rem;
+        font-size: 1.8rem;
+        line-height: 1.1;
+        margin-bottom: 8px;
     }
     
     .name, .final-name {
-        font-size: 2rem;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+    }
+    
+    .message {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        padding: 0 8px;
+    }
+    
+    .wish-text {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+        padding: 0 8px;
+    }
+    
+    .wish-text p {
+        font-size: 0.9rem;
+        margin-bottom: 12px;
     }
     
     .final-circle-photo {
@@ -1024,5 +1057,96 @@ body {
         width: 50px;
         height: 50px;
         font-size: 1.2rem;
+    }
+}
+
+/* Extra small devices - 360px and below */
+@media (max-width: 360px) {
+    .content {
+        padding: 8px 5px;
+        max-width: 100vw;
+    }
+    
+    .title, .final-title {
+        font-size: 1.5rem;
+        line-height: 1.1;
+        margin-bottom: 5px;
+    }
+    
+    .name, .final-name {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .love-message h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+    
+    .message-box {
+        padding: 12px 8px;
+        margin: 0 5px 12px 5px;
+    }
+    
+    .message-box p {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+    
+    .signature-name {
+        font-size: 0.8rem;
+    }
+    
+    .transformation-title {
+        font-size: 1.5rem;
+    }
+    
+    .message-card {
+        padding: 15px 10px;
+    }
+    
+    .message-card p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    
+    .photo-title {
+        font-size: 1.4rem;
+    }
+    
+    .photo-description {
+        font-size: 0.75rem;
+        padding: 10px 8px;
+    }
+    
+    .final-circle-photo {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .welcome-photo-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .large-photo-container {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .message {
+        font-size: 0.8rem;
+        padding: 0 5px;
+    }
+    
+    .wish-text {
+        font-size: 0.8rem;
+        padding: 0 5px;
+    }
+    
+    .wish-text p {
+        font-size: 0.8rem;
+        margin-bottom: 10px;
     }
 }
