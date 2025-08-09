@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musik Romantis - Salma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .music-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .player {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .album-art {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #ff9ff3, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .song-info {
+            margin-bottom: 20px;
+        }
+
+        .song-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ff9ff3;
+        }
+
+        .song-artist {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            margin: 20px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .play-btn {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .playlist {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .playlist h3 {
+            color: #ff9ff3;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .song-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .song-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .song-item.active {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+        }
+
+        .song-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        .song-details {
+            flex: 1;
+        }
+
+        .song-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .song-duration {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .floating-notes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .note {
+            position: absolute;
+            color: #ff9ff3;
+            font-size: 1.5rem;
+            animation: floatNote 8s ease-in-out infinite;
+        }
+
+        @keyframes floatNote {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+        }
+
+        .note:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .note:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .note:nth-child(3) { top: 60%; left: 20%; animation-delay: 4s; }
+        .note:nth-child(4) { top: 40%; right: 10%; animation-delay: 6s; }
+        .note:nth-child(5) { top: 80%; left: 50%; animation-delay: 8s; }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .album-art {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+            
+            .controls {
+                gap: 15px;
+            }
+            
+            .control-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            
+            .play-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.3rem;
+            }
+            
+            .navigation {
+                bottom: 20px;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Notes -->
+    <div class="floating-notes">
+        <div class="note">🎵</div>
+        <div class="note">🎶</div>
+        <div class="note">🎼</div>
+        <div class="note">🎸</div>
+        <div class="note">🎹</div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Musik Romantis</h1>
+        <p>Playlist khusus untuk Salma 💕</p>
+    </div>
+
+    <!-- Music Container -->
+    <div class="music-container">
+        <!-- Player -->
+        <div class="player">
+            <div class="album-art">
+                <i class="fas fa-heart"></i>
+            </div>
+            
+            <div class="song-info">
+                <div class="song-title" id="currentTitle">Happy Birthday</div>
+                <div class="song-artist" id="currentArtist">Untuk Salma</div>
+            </div>
+            
+            <div class="progress-container" onclick="seek(event)">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="time-info">
+                <span id="currentTime">0:00</span>
+                <span id="totalTime">0:00</span>
+            </div>
+            
+            <div class="controls">
+                <button class="control-btn" onclick="previousSong()">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="control-btn play-btn" onclick="togglePlay()" id="playBtn">
+                    <i class="fas fa-play" id="playIcon"></i>
+                </button>
+                <button class="control-btn" onclick="nextSong()">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            
+            <div class="volume-control">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" class="volume-slider" min="0" max="100" value="50" onchange="setVolume(this.value)">
+            </div>
+        </div>
+
+        <!-- Playlist -->
+        <div class="playlist">
+            <h3>Playlist Romantis</h3>
+            <div id="playlistContainer">
+                <!-- Songs will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+        </button>
+        <button class="nav-btn" onclick="window.location.href='gallery.html'">
+            <i class="fas fa-images"></i>
+        </button>
+        <button class="nav-btn" onclick="window.location.href='customize.html'">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+
+    <script>
+        // Playlist data
+        const playlist = [
+            {
+                title: "Happy Birthday",
+                artist: "Untuk Salma",
+                duration: "3:45",
+                icon: "fas fa-birthday-cake"
+            },
+            {
+                title: "Perfect",
+                artist: "Ed Sheeran",
+                duration: "4:23",
+                icon: "fas fa-heart"
+            },
+            {
+                title: "All of Me",
+                artist: "John Legend",
+                duration: "4:29",
+                icon: "fas fa-music"
+            },
+            {
+                title: "A Thousand Years",
+                artist: "Christina Perri",
+                duration: "4:45",
+                icon: "fas fa-star"
+            },
+            {
+                title: "Can't Help Falling in Love",
+                artist: "Elvis Presley",
+                duration: "3:00",
+                icon: "fas fa-heart"
+            },
+            {
+                title: "Just the Way You Are",
+                artist: "Bruno Mars",
+                duration: "3:40",
+                icon: "fas fa-diamond"
+            },
+            {
+                title: "Marry Me",
+                artist: "Train",
+                duration: "3:25",
+                icon: "fas fa-ring"
+            },
+            {
+                title: "I Will Always Love You",
+                artist: "Whitney Houston",
+                duration: "4:31",
+                icon: "fas fa-heart"
+            }
+        ];
+
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let currentTime = 0;
+        let totalTime = 0;
+        let audio = null;
+
+        // Initialize player
+        function initPlayer() {
+            createPlaylist();
+            updatePlayer();
+            
+            // Create audio element
+            audio = new Audio();
+            audio.volume = 0.5;
+            
+            // Audio event listeners
+            audio.addEventListener('timeupdate', updateProgress);
+            audio.addEventListener('ended', nextSong);
+            audio.addEventListener('loadedmetadata', function() {
+                totalTime = audio.duration;
+                updateTimeDisplay();
+            });
+        }
+
+        // Create playlist
+        function createPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            
+            playlist.forEach((song, index) => {
+                const songItem = document.createElement('div');
+                songItem.className = 'song-item';
+                songItem.onclick = () => playSong(index);
+                
+                songItem.innerHTML = `
+                    <div class="song-number">${index + 1}</div>
+                    <div class="song-details">
+                        <div class="song-name">${song.title}</div>
+                        <div class="song-duration">${song.artist} • ${song.duration}</div>
+                    </div>
+                    <i class="${song.icon}" style="color: #ff9ff3; font-size: 1.2rem;"></i>
+                `;
+                
+                container.appendChild(songItem);
+            });
+        }
+
+        // Update player display
+        function updatePlayer() {
+            const song = playlist[currentSongIndex];
+            document.getElementById('currentTitle').textContent = song.title;
+            document.getElementById('currentArtist').textContent = song.artist;
+            
+            // Update playlist active state
+            document.querySelectorAll('.song-item').forEach((item, index) => {
+                item.classList.toggle('active', index === currentSongIndex);
+            });
+        }
+
+        // Play song
+        function playSong(index) {
+            currentSongIndex = index;
+            updatePlayer();
+            
+            // Simulate playing (in real app, you'd load actual audio file)
+            isPlaying = true;
+            updatePlayButton();
+            
+            // Simulate progress
+            simulateProgress();
+        }
+
+        // Toggle play/pause
+        function togglePlay() {
+            if (isPlaying) {
+                pauseSong();
+            } else {
+                playSong(currentSongIndex);
+            }
+        }
+
+        // Pause song
+        function pauseSong() {
+            isPlaying = false;
+            updatePlayButton();
+        }
+
+        // Next song
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % playlist.length;
+            playSong(currentSongIndex);
+        }
+
+        // Previous song
+        function previousSong() {
+            currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+            playSong(currentSongIndex);
+        }
+
+        // Update play button
+        function updatePlayButton() {
+            const playIcon = document.getElementById('playIcon');
+            playIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+        }
+
+        // Simulate progress (for demo)
+        function simulateProgress() {
+            if (!isPlaying) return;
+            
+            currentTime += 0.1;
+            const song = playlist[currentSongIndex];
+            const duration = parseFloat(song.duration.split(':')[0]) * 60 + parseFloat(song.duration.split(':')[1]);
+            
+            if (currentTime >= duration) {
+                nextSong();
+                currentTime = 0;
+            } else {
+                updateProgress();
+                setTimeout(simulateProgress, 100);
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const song = playlist[currentSongIndex];
+            const duration = parseFloat(song.duration.split(':')[0]) * 60 + parseFloat(song.duration.split(':')[1]);
+            const progress = (currentTime / duration) * 100;
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            updateTimeDisplay();
+        }
+
+        // Update time display
+        function updateTimeDisplay() {
+            const currentMinutes = Math.floor(currentTime / 60);
+            const currentSeconds = Math.floor(currentTime % 60);
+            const totalMinutes = Math.floor(totalTime / 60);
+            const totalSeconds = Math.floor(totalTime % 60);
+            
+            document.getElementById('currentTime').textContent = 
+                `${currentMinutes}:${currentSeconds.toString().padStart(2, '0')}`;
+            document.getElementById('totalTime').textContent = 
+                `${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}`;
+        }
+
+        // Seek function
+        function seek(event) {
+            const rect = event.target.getBoundingClientRect();
+            const percent = (event.clientX - rect.left) / rect.width;
+            currentTime = percent * totalTime;
+            updateProgress();
+        }
+
+        // Set volume
+        function setVolume(value) {
+            if (audio) {
+                audio.volume = value / 100;
+            }
+        }
+
+        // Add floating notes on click
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.song-item') && !e.target.closest('.nav-btn') && !e.target.closest('.control-btn')) {
+                createNote(e.clientX, e.clientY);
+            }
+        });
+
+        function createNote(x, y) {
+            const notes = ['🎵', '🎶', '🎼', '🎸', '🎹'];
+            const note = document.createElement('div');
+            note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+            note.style.cssText = `
+                position: fixed;
+                left: ${x}px;
+                top: ${y}px;
+                font-size: 1.5rem;
+                pointer-events: none;
+                z-index: 1000;
+                animation: noteFloat 2s ease-out forwards;
+            `;
+            document.body.appendChild(note);
+
+            setTimeout(() => {
+                if (note.parentNode) {
+                    note.parentNode.removeChild(note);
+                }
+            }, 2000);
+        }
+
+        // Add CSS for note animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes noteFloat {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100px) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize when page loads
+        window.addEventListener('load', initPlayer);
+    </script>
+</body>
+</html>
